@@ -94,5 +94,19 @@ pattern instead?**
 Berdasarkan pemahaman saya, kita tetap memerlukan DashMap karena singleton tidak menyelesaikan masalah thread-safety ketika ada banyak thread mengakses dan memodifikasi data secara bersamaan yang berpotensi menyebabkan race condition. Jadi keduanya harus dipakai secara bersamaan, dimana singleton digunakan untuk menjamin keunikan instance, dan DashMap digunakan agar concurrency bisa jalan dengan aman. 
 
 #### Reflection Publisher-2
+1. **In the Model-View Controller (MVC) compound pattern, there is no “Service” and “Repository”.
+Model in MVC covers both data storage and business logic. Explain based on your
+understanding of design principles, why we need to separate “Service” and “Repository” from
+a Model?**  
+Menurut pemahaman saya, service dan repository pada MVC harus dipisah karena dengan memisah keduanya kita jadi mengikuti prinsip Single Responsibility Principle (SRP) pada SOLID principle. Karena repository fokus untuk menangani teknis penyimpanan data, sedangkan service menjadi tempat penyimpanan logika bisnis dan koordinasi, dengan memisahkannya kode akan menjadi lebih modular, lebih mudah dibaca, dan lebih mudah diubah di masa depan.  
 
+2. **What happens if we only use the Model? Explain your imagination on how the interactions
+between each model (Program, Subscriber, Notification) affect the code complexity for
+each model?**  
+Jika kita hanya menggunakan model, maka model akan menjadi terlalu besar dan kompleks. Pada case ini model product harus tau cara mengirim notifikasi via HTTP, model subscriber harus tau cara melakukan validasi terhadap dirinya sendiri ke database, dan model notification harus menangani logika filtering tipe produk. Interaksi-interaksi ini akan saling berkaitan, sehingga apabila kita ingin mengubah kode salah satu model misal model Subscriber, hal ini bisa merusak model lain misal Product. 
+
+3. **Have you explored more about Postman? Tell us how this tool helps you to test your current
+work. You might want to also list which features in Postman you are interested in or feel like it
+is helpful to help your Group Project or any of your future software engineering projects.?**  
+Ya, saya sudah mengexplore postman, dan postman sangat membantu saat mengerjakan proyek/modul. Misal dalam tutorial ini, ketika saya baru clone github repo dari yang diberikan, kode belum memiliki frontend, namun saya bisa menggunakan postman dan mengirim GET request terlebih dahulu uuntuk memastikan bahwa endpoint BambangShop benar-benar bekerja di backend. Untuk fitur yang saya suka dan membantu group project antara lain: environments (dimana kita bisa berpindah antara localhost dan production), Pre-request Scripts & Tests (kita bisa menulis script otomatis untuk validate response), dan auto-save response (response dari setiap request tersimpan sehingga mudah untuk dicompare dengan request sebelumnya).
 #### Reflection Publisher-3
