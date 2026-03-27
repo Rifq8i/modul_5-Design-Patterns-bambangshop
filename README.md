@@ -110,3 +110,16 @@ work. You might want to also list which features in Postman you are interested i
 is helpful to help your Group Project or any of your future software engineering projects.?**  
 Ya, saya sudah mengexplore postman, dan postman sangat membantu saat mengerjakan proyek/modul. Misal dalam tutorial ini, ketika saya baru clone github repo dari yang diberikan, kode belum memiliki frontend, namun saya bisa menggunakan postman dan mengirim GET request terlebih dahulu uuntuk memastikan bahwa endpoint BambangShop benar-benar bekerja di backend. Untuk fitur yang saya suka dan membantu group project antara lain: environments (dimana kita bisa berpindah antara localhost dan production), Pre-request Scripts & Tests (kita bisa menulis script otomatis untuk validate response), dan auto-save response (response dari setiap request tersimpan sehingga mudah untuk dicompare dengan request sebelumnya).
 #### Reflection Publisher-3
+1. **Observer Pattern has two variations: Push model (publisher pushes data to subscribers) and
+Pull model (subscribers pull data from publisher). In this tutorial case, which variation of
+Observer Pattern that we use?**  
+Pada case tutorial ini kita menggunakan push model, dimana NotificationService secara aktif mengirim payload data lengkap HTTP POST request ke setiap subscriber yang terdaftar melalui notify(). Sehingga, publisher yang mendorong data ke subscriber.  
+
+2. **What are the advantages and disadvantages of using the other variation of Observer Pattern
+for this tutorial case? (example: if you answer Q1 with Push, then imagine if we used Pull)**  
+Karena disini kita menggunakan push, misal jika kita menggunakan pull, kelebihannya adalah subscriber jadi punya kendali penuh atas kapan ia mau mengambil data, jadi misal subscriber sedang down, tidak ada notifikasi yang hilang karena subscriber bisa mengambil data kapanpun ia online. Selain itu, data juga menjadi konsisten karena subscriber selalu mengambil data terbaru saat mereka siap memproses data tersebut. Namun kekurangannya, Publisher harus menyediakan endpoint tambahan untuk melayani permintaan data dari subscriber, dan sistem harus menangani kemungkinan race condition jika data berubah lagi diantara waktu notifikasi dan waktu pull.  
+
+3. **Explain what will happen to the program if we decide to not use multi-threading in the
+notification process.**  
+Jika kita tidak menggunakan multi-threading untuk proses notifikasi, maka program akan berjalan secara sinkronus/satu-satu. Sehingga, publisher harus menunggu hingga notifikasi ke subscriber pertama selesai dikirim sebelum mengirim ke subscriber kedua, begitu seterusnya. Apabila salah satu URL subscriber lambat atau timeout, maka seluruh proses BambangShop bisa ikut terhenti sampai koneksinya putus.
+
