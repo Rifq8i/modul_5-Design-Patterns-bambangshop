@@ -25,7 +25,6 @@ The subscribers are another Rocket instances, so the notification will be sent u
 
 ## API Documentations
 
-You can download the Postman Collection JSON here: https://ristek.link/AdvProgWeek7Postman
 
 After you download the Postman Collection, you can try the endpoints inside "BambangShop Publisher" folder.
 This Postman collection also contains endpoints that you need to implement later on (the `Notification` feature).
@@ -77,6 +76,22 @@ This is the place for you to write reflections:
 ### Mandatory (Publisher) Reflections
 
 #### Reflection Publisher-1
+1. **In the Observer pattern diagram explained by the Head First Design Pattern book, Subscriber
+is defined as an interface. Explain based on your understanding of Observer design patterns,
+do we still need an interface (or trait in Rust) in this BambangShop case, or a single Model
+struct is enough?**  
+Berdasarkan pemahaman saya, satul model struct saja sudah cukup. Hal ini karena di case Bambangshop hanya ada satu jenis subscriber, yaitu receiver app. yang menerima satu cara notifikasi (HTTP post ke URL mereka). Kecuali misalnya di masa depan Bambangshop ingin mendukung berbagai jenis notifikasi lain dengan metode yang berbeda, maka barulah penggunaan trait di rust ini diperlukan.  
+
+2. **id in Program and url in Subscriber is intended to be unique. Explain based on your
+understanding, is using Vec (list) sufficient or using DashMap (map/dictionary) like we currently
+use is necessary for this case?**  
+Berdasarkan pemahaman saya, penggunaan dashmap nya sangat disarankan dalam kasus ini karena id dan url bersifat unique, sehingga kita perlu struktur data yang bisa menjamin keunikan dan memudahkan pencarian/penghapusan berdasarkan key tersebut. Apabila hanya dengan Vec saja, pencarian akan sangat tidak efisien walaupun secara teknis masih bisa dilakukan.  
+3. **When programming using Rust, we are enforced by rigorous compiler constraints to make a
+thread-safe program. In the case of the List of Subscribers (SUBSCRIBERS) static variable, we
+used the DashMap external library for thread safe HashMap. Explain based on your
+understanding of design patterns, do we still need DashMap or we can implement Singleton
+pattern instead?**  
+Berdasarkan pemahaman saya, kita tetap memerlukan DashMap karena singleton tidak menyelesaikan masalah thread-safety ketika ada banyak thread mengakses dan memodifikasi data secara bersamaan yang berpotensi menyebabkan race condition. Jadi keduanya harus dipakai secara bersamaan, dimana singleton digunakan untuk menjamin keunikan instance, dan DashMap digunakan agar concurrency bisa jalan dengan aman. 
 
 #### Reflection Publisher-2
 
